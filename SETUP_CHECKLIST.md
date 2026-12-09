@@ -28,7 +28,7 @@ npm.cmd run check
 npm.cmd run dev
 ```
 
-Open `http://localhost:3000/api/health`. Every check should say `configured`; the overall status should be `ready`.
+Open `http://localhost:3000/api/health`. It should return `{"status":"ok"}`. The endpoint no longer reports which secrets are configured.
 
 ## 4. Test accounts
 
