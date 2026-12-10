@@ -1,0 +1,194 @@
+/* Arena theme, layered over the base styles and loaded last in layout.tsx.
+   Dark (default) is a night match: black stands, floodlit white type,
+   LED-board blue and amber highlights. Light is the same stadium for a
+   day match: pale concrete, ink type, the same blue and amber. */
+
+:root:root,html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#fbfbfb;--muted:#8d929b;--paper:#000;--card:#0b0d11;--soft:#111419;--raise:#14171d;--panel:#07080b;
+  --green:#8fa8ff;--lime:#ffc24b;--line:#22252c;--line-strong:#4a4f5a;
+  --on-ink:#000;--bar:rgba(0,0,0,.86);--accent-text:#ffc24b;--label:#ecc39b;
+  --led:#2a52c9;--amber:#ffc24b;--red:#ff6b5e;--win:#7ee0a1;--shadow:rgba(0,0,0,.6);
+  --display:var(--font-archivo),system-ui,sans-serif;--text:var(--font-inter),system-ui,sans-serif;
+}
+html:root[data-theme="light"]{
+  color-scheme:light;
+  --ink:#0b0d11;--muted:#5c6270;--paper:#f1f1ee;--card:#fbfbfb;--soft:#eceae5;--raise:#f1f0ec;--panel:#0b0d11;
+  --green:#2a52c9;--lime:#ffc24b;--line:#dcdad3;--line-strong:#9da1aa;
+  --on-ink:#fbfbfb;--bar:rgba(251,251,251,.9);--accent-text:#8a5a00;--label:#8a5a2b;
+  --red:#c73a2f;--win:#1f7a46;--shadow:rgba(11,13,17,.12);
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.position,.points-total,.stat-card strong,.team .score,.vs,.competition-empty b{font-family:var(--display);font-stretch:125%;letter-spacing:-.02em}
+h1{font-weight:800;text-transform:uppercase;line-height:.98}
+h2,h3{font-weight:700}
+p{color:var(--muted)}
+::selection{background:var(--led);color:#fff}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--amber)!important;outline-offset:2px}
+
+/* Header: thin bar, square wordmark, small caps nav. */
+body>header{background:var(--bar)!important;border-bottom:1px solid var(--line);height:64px}
+.brand{font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.brand b{color:var(--ink)}
+.brandmark{border-radius:2px;background:var(--ink);color:var(--on-ink);width:30px;height:30px}
+.desktop-nav{gap:26px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.desktop-nav a{color:var(--muted)}
+.desktop-nav a:hover{color:var(--ink)}
+.avatar{background:var(--raise);border-color:var(--line);color:var(--ink);border-radius:2px}
+.sign-in-link{background:var(--ink)!important;color:var(--on-ink)!important;border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-size:11px!important}
+.demo-pill{background:var(--raise);color:var(--accent-text);border:1px solid var(--line);border-radius:2px}
+
+/* LED ribbon under the header: the competitions on a scrolling board. */
+.led-board{position:sticky;top:64px;z-index:9;overflow:hidden;background:var(--led);border-bottom:1px solid #000;height:30px;display:flex;align-items:center}
+.led-board div{display:flex;gap:46px;white-space:nowrap;animation:ledScroll 70s linear infinite;padding-left:24px}
+.led-board span{font:800 13px/1 var(--display);font-stretch:125%;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.led-board span:nth-child(3n){color:var(--amber)}
+@keyframes ledScroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.led-board div{animation:none}}
+
+main{padding-top:44px}
+footer{border-top:1px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.eyebrow,.analytics-panel>header span,.competition-kicker,.competition-copy small{color:var(--label)!important;letter-spacing:.14em;font-weight:700}
+.competition-copy small,.competition-kicker{color:var(--comp-accent)!important}
+/* The base sheet styles every <header>; keep headers inside pages flat. */
+main header{background:transparent!important;backdrop-filter:none;position:static;height:auto;border-bottom-color:var(--line)}
+
+/* Buttons and chips: square corners, solid primary, outline secondary. */
+.tab,.time-presets button,.stage-strip a,.stage-strip button,.profile-links a,.prediction-library-tabs a,.fantasy-workspace-nav>button{border-radius:2px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--ink)!important;text-transform:uppercase;letter-spacing:.08em;font-size:11px!important}
+.tab.active,.time-presets button.active,.stage-strip a.active,.stage-strip a:hover,.stage-strip button.active,.fantasy-workspace-nav>button.active{background:var(--ink)!important;color:var(--on-ink)!important;border-color:var(--ink)!important}
+.save,.club-search label>button,.analytics-apply>button,.auth-card button[type=submit],.auth-submit{background:var(--ink)!important;color:var(--on-ink)!important;border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.savebar .save,.profile-actions .save,.analytics-apply>button,.club-search label>button{background:#fbfbfb!important;color:#000!important}
+.choice{background:var(--raise)!important;border-color:var(--line);border-radius:2px;color:var(--ink)}
+.choice.selected{background:var(--ink)!important;color:var(--on-ink)!important;border-color:var(--ink)}
+.score-inputs input,.select,.profile-form input,.profile-form select,.season-question input,.season-question select,.date-range input,.auth-card input,.filter-search>label,.fantasy-test input,.fantasy-test select{background:var(--raise)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:2px!important}
+
+/* Panels: near-black, hairline border, tight radius. */
+.match-card,.prediction-card,.board,.history-card,.empty,.analytics-panel,.filter-step,.profile-form section,.submitted-pick,.match-pick-card,.live-board,.auth-card,.season-question,.competition-table,.progressive-filters,.season-picks,.season-signin,.club-suggestions,.filter-search>div,.fantasy-download-card{background:var(--card)!important;border-color:var(--line)!important;border-radius:4px!important;color:var(--ink);box-shadow:none!important}
+.match-card:hover{transform:none;border-color:var(--line-strong)!important}
+.match-meta{color:var(--muted);letter-spacing:.12em}
+.kickoff{border-color:var(--line)}
+.kickoff b,.movement,.won,.pick-count,.pick-result.won{color:var(--accent-text)!important}
+.lost,.pick-result.lost{color:var(--red)!important}
+.void{color:var(--label)!important}
+.live{color:var(--red)!important}.live:before{background:var(--red)}
+.team .score{font-weight:800}
+.vs{color:var(--muted)}
+.empty{border-style:dashed!important}
+
+/* Hero stat card reads like a stadium scoreboard, in both variants. */
+.stat-card{background:#07080b!important;color:#fbfbfb;border:1px solid #22252c;border-radius:4px}
+.stat-card:after{border:0;width:auto;height:4px;inset:auto 0 0 0;border-radius:0;background:linear-gradient(90deg,var(--led) 0 70%,var(--amber) 70%)}
+.stat-card small{color:#8d929b}
+.stat-card strong{color:var(--amber)}
+.rank{color:#ecc39b}
+.savebar,.profile-actions{background:#07080b!important;color:#fbfbfb;border:1px solid #22252c;border-radius:4px;box-shadow:0 18px 50px var(--shadow)}
+.notice{color:#8d929b}
+.lock,.points,.fantasy-status-pill,.pick-status,.data-banner,.option-note{background:var(--raise)!important;color:var(--accent-text)!important;border:1px solid var(--line);border-radius:2px!important}
+.pick-status.won{color:var(--win)!important}.pick-status.lost{color:var(--red)!important}
+
+/* Leaderboards. */
+.board-row{border-color:var(--line)}
+.board-header{background:var(--soft)!important;letter-spacing:.12em}
+.board-row.you{background:color-mix(in srgb,var(--led) 18%,var(--card))!important;box-shadow:inset 3px 0 0 var(--amber)}
+.position{color:var(--muted)}
+.points-total{color:var(--ink)}
+
+/* Dark heroes: a floodlit pitch seen from above, kept dark in both variants. */
+.home-analytics{background:#07080b!important;border:1px solid var(--line);border-radius:4px!important;box-shadow:none!important}
+.analytics-broadcast-head,.analytics-control-room,.fantasy-hero,.public-team-hero{background:
+  radial-gradient(ellipse 60% 70% at 50% 120%,rgba(42,82,201,.35),transparent 70%),
+  linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),
+  radial-gradient(circle at 50% 50%,transparent 74px,rgba(255,255,255,.08) 75px,transparent 76px),
+  repeating-linear-gradient(90deg,#06090c 0 80px,#080b0f 80px 160px)!important;color:#fff!important;border-radius:4px!important;box-shadow:none!important}
+.control-room-title{background:none!important}
+.analytics-broadcast-head h1,.control-room-title h1,.fantasy-hero h1,.public-team-hero h1{color:#fff}
+.analytics-broadcast-head p,.control-room-title p,.fantasy-hero p{color:#b4b8c0!important}
+.analytics-live,.control-room-title>span{color:var(--amber)!important}
+.fantasy-hero-meta span,.competition-meta span{border-radius:2px!important}
+.fantasy-shirt{border-radius:4px!important}
+.club-search>label{background:#14171d!important;color:#fbfbfb!important;border:1px solid #22252c;border-radius:2px!important;box-shadow:none!important}
+.club-search input{background:transparent;color:#fbfbfb}
+.club-search>small{color:#8d929b!important}
+.club-suggestions{color:var(--ink)!important}
+.club-suggestions button:hover,.filter-search>div button:hover{background:var(--raise)!important}
+.club-suggestions small,.filter-search small{color:var(--muted)!important}
+.analytics-table-head{background:var(--soft)!important}
+.analytics-crest.fallback{background:var(--raise)!important;color:var(--label)!important}
+.leaders-panel li>strong,.rating-list li>strong{color:var(--accent-text)!important}
+.analytics-deep-link{background:var(--led)!important;color:#fff!important;text-transform:uppercase;letter-spacing:.06em}
+.analytics-deep-link small{opacity:.85;text-transform:none;letter-spacing:0}
+.start-modes button{border-radius:2px 2px 0 0!important}
+.start-modes button.active{background:var(--card)!important;color:var(--ink)!important}
+.progressive-filters{border-radius:0!important;border-width:0!important}
+.comparison-cards article,.competition-checks label.selected,.season-checks label{background:var(--raise)!important}
+.competition-checks label,.season-checks label{border-radius:2px!important;border-color:var(--line)!important}
+.competition-checks label.selected{border-color:var(--led)!important}
+.filter-chips>span{background:var(--raise)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:2px!important}
+.filter-step>header>b{background:var(--ink)!important;color:var(--on-ink)!important;border-radius:2px!important}
+.spatial-future{background:var(--raise)!important;border-radius:4px!important}
+.analytics-apply span{color:#8d929b!important}
+
+/* Competition pages keep each competition's own colours; the LED stripe frames them. */
+.competition-card{border-radius:4px!important;border:1px solid rgba(255,255,255,.08)}
+.competition-art .competition-logo-wrap{border-radius:4px!important}
+.competition-symbol .hero-competition-logo{border-radius:8px!important}
+.competition-page{background:var(--paper)!important}
+.competition-hero{border-bottom:4px solid var(--led)}
+.stage-strip{background:var(--panel)!important;border-color:var(--line)!important}
+html[data-theme="light"] .stage-strip{background:var(--card)!important}
+.competition-table-head{background:var(--soft)!important}
+.competition-table-row{border-color:var(--line)}
+.competition-empty{background:var(--card)!important;border-color:var(--line)!important;border-radius:4px!important}
+.competition-content .eyebrow,.competition-content .section-head>a{color:var(--label)!important}
+.season-hub-card{border-radius:4px!important}
+.locked-pill{border-radius:2px!important}
+
+/* Season table builder: each club sits in a row like a seat row. */
+.table-builder li{background:var(--raise)!important;border-color:var(--line)!important;border-radius:2px!important;box-shadow:none!important}
+.table-builder li:hover{border-color:var(--line-strong)!important}
+.table-builder button,.table-builder .team-drag-handle{background:var(--card)!important;color:var(--ink)!important;border-radius:2px!important}
+
+/* Crests sit on a small white plate so club colours stay readable. */
+.crest-logo{background:#fbfbfb!important;border-color:transparent!important;border-radius:4px!important}
+
+/* Fantasy pitch: a night match under floodlights. */
+.fantasy-pitch,.public-team-pitch{border:1px solid var(--line)!important;border-radius:4px!important;background:
+  radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.16),transparent 60%),
+  repeating-linear-gradient(0deg,#0f4d30 0 54px,#0c4429 54px 108px)!important}
+.fantasy-pitch-heading{background:rgba(0,0,0,.72)!important}
+.fantasy-pitch-player>span{background:var(--led)!important;border-color:#fff}
+.fantasy-pitch-player>b{background:rgba(0,0,0,.8)!important;border-radius:2px}
+.fantasy-pitch-player>em{background:var(--amber)!important;color:#000!important}
+.fantasy-budget,.public-team-stats span{background:var(--led)!important;color:#fff!important;border-radius:2px!important}
+.public-team-bench>div>span{background:var(--led)!important;color:#fff!important}
+.position-chip{border-radius:2px!important;background:var(--raise)!important}
+.position-gk{color:var(--accent-text)!important}.position-def{color:var(--green)!important}.position-mid{color:var(--win)!important}.position-fwd{color:var(--red)!important}
+.fantasy-allocation span.complete{background:var(--raise)!important;color:var(--win)!important}
+.lineup-toggle.starter{background:var(--ink)!important;color:var(--on-ink)!important}
+.fantasy-test-actions .save.is-saved{background:var(--win)!important;color:#000!important}
+.fantasy-save-feedback.is-success{background:var(--raise)!important;color:var(--win)!important}
+
+/* Live board. */
+.live-score-head{background:var(--led)!important;color:#fff!important}
+.live-clock{color:var(--amber)!important}
+.live-toolbar>span{color:var(--red)!important}
+.live-toolbar i{background:var(--red)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 20%,transparent)!important}
+.event>i.goal,.stat-track i{background:var(--led)!important;border-color:var(--led)!important}
+.stat-track i+i{background:var(--amber)!important}
+.event>i.yellow_card{background:var(--amber)!important;border-color:var(--amber)!important}
+
+.loading-shell div{background:linear-gradient(90deg,var(--card) 25%,var(--raise) 50%,var(--card) 75%)!important;background-size:200% 100%!important;border-radius:4px!important}
+.signout-panel{background:color-mix(in srgb,var(--red) 8%,var(--card))!important;border-color:color-mix(in srgb,var(--red) 35%,var(--line))!important;border-radius:4px!important}
+.signout-panel button{border-radius:2px!important}
+.form-error,.fantasy-save-feedback.is-error{background:color-mix(in srgb,var(--red) 10%,var(--card))!important;color:var(--red)!important}
+
+@media(max-width:800px){
+  body>header{height:64px}
+  .led-board{height:26px}
+  .mobile-nav{background:var(--bar)!important;border-top:1px solid var(--line)}
+  .mobile-nav a.active{color:var(--accent-text)!important;background:var(--raise)!important}
+  h1{font-size:clamp(26px,8vw,34px);font-stretch:112%}
+  .competition-hero h1,.fantasy-hero h1,.analytics-broadcast-head h1{font-size:clamp(28px,9vw,38px)}
+  .board-header{letter-spacing:.04em}
+}
