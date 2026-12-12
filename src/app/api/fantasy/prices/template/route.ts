@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { competitions } from "@/lib/competitions";
 import {
   fantasyPriceRowsToCsv,
@@ -68,8 +69,11 @@ async function mapWithConcurrency<T, U>(items: T[], limit: number, mapper: (item
   return output;
 }
 
-export async function GET() {
-  try {
+// Memoised by a constant key so query-string variations cannot bust the CDN
+// cache and re-trigger the ~100 upstream API-Football calls. Built at most once
+// per revalidate window, no matter how many (or how varied) the requests are.
+const buildTemplateCsv = unstable_cache(
+  async () => {
     const leagues = competitions.filter((competition) => fantasyLeagueTeamCounts.has(competition.slug));
     const rowsByLeague = await mapWithConcurrency(leagues, 1, async (league) => {
       const teams = await apiFootball<TeamResponse>(`/teams?league=${league.providerId}&season=${league.seasonYear}`);
@@ -128,7 +132,16 @@ export async function GET() {
       throw new Error(`Catalogue validation failed: expected ${expectedTotalTeams} teams, found ${exportedTeams.size}`);
     }
 
-    return new Response(fantasyPriceRowsToCsv(uniqueRows), {
+    return fantasyPriceRowsToCsv(uniqueRows);
+  },
+  ["fantasy-price-template-v1"],
+  { revalidate: 86400 },
+);
+
+export async function GET() {
+  try {
+    const csv = await buildTemplateCsv();
+    return new Response(csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": 'attachment; filename="dam3a-fantasy-player-prices-2026-27.csv"',
