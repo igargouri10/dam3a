@@ -18,7 +18,13 @@ export async function persistSession(session: AuthSession) {
   jar.set(REFRESH_COOKIE, session.refresh_token, { ...options, maxAge: 60 * 60 * 24 * 30 });
 }
 
-export async function clearSession() { const jar = await cookies(); jar.delete(ACCESS_COOKIE); jar.delete(REFRESH_COOKIE); }
+export async function clearSession() {
+  const jar = await cookies();
+  const access = jar.get(ACCESS_COOKIE)?.value;
+  // Revoke the session server-side so a stolen refresh token can't outlive sign-out.
+  if (access) { try { await authFetch("logout", { method: "POST", headers: { Authorization: `Bearer ${access}` } }); } catch { /* best-effort; still clear cookies below */ } }
+  jar.delete(ACCESS_COOKIE); jar.delete(REFRESH_COOKIE);
+}
 
 export async function signInWithPassword(email: string, password: string) {
   const response = await authFetch("token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password }) });
@@ -28,7 +34,9 @@ export async function signInWithPassword(email: string, password: string) {
 
 export async function signUp(email: string, password: string, username: string) {
   const response = await authFetch("signup", { method: "POST", body: JSON.stringify({ email, password, data: { username } }) });
-  const data = await response.json(); if (!response.ok) throw new Error(data.msg ?? data.error_description ?? "Unable to create account");
+  // Generic failure message: never echo Supabase's "User already registered",
+  // which would turn sign-up into an email-enumeration oracle.
+  const data = await response.json(); if (!response.ok) throw new Error("Unable to create account. Check your details, or try signing in instead.");
   if (data.access_token) await persistSession(data as AuthSession); return data as AuthSession;
 }
 
