@@ -23,7 +23,7 @@ export function linkTeams(incoming: FootballDataTeam[], stored: StoredTeam[]) {
   const rules: ((a: string[], b: string[]) => boolean)[] = [
     (a, b) => a.join(" ") === b.join(" "),
     (a, b) => a.every((word) => b.includes(word)) || b.every((word) => a.includes(word)),
-    (a, b) => a.some((word) => word.length > 3 && !generic.has(word) && b.includes(word)),
+    (a, b) => a.some((word) => word.length > 2 && !generic.has(word) && b.includes(word)),
   ];
   for (const rule of rules) {
     const matches = (team: FootballDataTeam, item: StoredTeam) =>

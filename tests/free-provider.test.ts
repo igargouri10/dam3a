@@ -28,6 +28,7 @@ describe("linking clubs", () => {
     expect(new Set([...links.values()].map((item) => item.id)).size).toBe(stored.length);
     provider.forEach((name, index) => { if (known[name]) expect(links.get(index)?.name).toBe(known[name]); });
   });
+  it("links a club by a three-letter name", () => expect(linkTeams([team(1, "PAE AEK", "AEK")], [{ id: "1", name: "AEK Athens FC" }, { id: "2", name: "PSV Eindhoven" }]).links.get(1)?.id).toBe("1"));
   it("leaves an ambiguous club unlinked", () => expect(linkTeams([team(1, "Manchester")], [{ id: "1", name: "Manchester United" }, { id: "2", name: "Manchester City" }]).unlinked).toEqual(["Manchester"]));
 });
 
