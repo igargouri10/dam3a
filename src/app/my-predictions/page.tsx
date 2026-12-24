@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { ExpandingCard } from "@/components/motion";
 import { formatPredictionValue, getPredictionHistory, type HistoryRow } from "@/lib/data/analytics";
 import { getSeasonPredictionHistory } from "@/lib/data/submitted-predictions";
 import { getFixtures } from "@/lib/data/fixtures";
@@ -54,10 +55,9 @@ export default async function MyPredictions() {
       <div className="match-pick-grid">
         {matchGroups.map((rows) => {
           const match = rows[0], status = groupStatus(rows);
-          return <details className="match-pick-card" key={`${match.competition}-${match.kickoffAt}-${match.homeTeam}-${match.awayTeam}`}>
-            <summary><div className="match-pick-summary"><small>{match.competition} · {new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(match.kickoffAt))}</small><h3><span>{match.homeTeam}</span><em>vs</em><span>{match.awayTeam}</span></h3><span className="pick-count">{rows.length} pick{rows.length === 1 ? "" : "s"}</span></div><div className="match-pick-meta"><span className={`pick-status ${status.toLowerCase()}`}>{status}</span><ChevronDown className="match-pick-chevron" size={18}/></div></summary>
+          return <ExpandingCard className="match-pick-card" key={`${match.competition}-${match.kickoffAt}-${match.homeTeam}-${match.awayTeam}`} summary={<><div className="match-pick-summary"><small>{match.competition} · {new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(match.kickoffAt))}</small><h3><span>{match.homeTeam}</span><em>vs</em><span>{match.awayTeam}</span></h3><span className="pick-count">{rows.length} pick{rows.length === 1 ? "" : "s"}</span></div><div className="match-pick-meta"><span className={`pick-status ${status.toLowerCase()}`}>{status}</span><ChevronDown className="match-pick-chevron" size={18}/></div></>}>
             <div className="match-pick-list">{rows.map((row) => <div className="match-pick-line" key={row.predictionId}><div><span>{row.predictionName}</span><b>{matchPickValue(row)}</b></div><span className={`pick-result ${row.status.toLowerCase()}`}>{row.status === "PENDING" ? "Awaiting result" : `${row.status} · ${row.points > 0 ? "+" : ""}${row.points} pts`}</span></div>)}</div>
-          </details>;
+          </ExpandingCard>;
         })}
       </div>
       {!matchData.rows.length && <div className="empty compact">No match predictions submitted yet.</div>}
