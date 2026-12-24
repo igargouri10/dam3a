@@ -18,10 +18,10 @@ export function HomeMatches({ matches, demo }: { matches: Match[]; demo: boolean
     <SlidePanel index={index}>
       {index === 0 && <>
         {live.length > 0 && <><div className="section-head"><h2>Live now</h2><span>Scores refresh automatically</span></div><div className="match-grid">{live.map((match) => <MatchCard match={match} key={match.id} />)}</div></>}
-        <div className="section-head"><h2>Coming up</h2><span>{upcoming.length} matches available</span></div><div className="match-grid">{upcoming.map((match) => <MatchCard match={match} key={match.id} />)}</div>
+        <div className="section-head"><h2>Coming up</h2><span>Next {upcoming.length} matches</span></div><div className="match-grid">{upcoming.map((match) => <MatchCard match={match} key={match.id} />)}</div>
       </>}
       {index === 1 && <div className="empty"><h2>Your picks</h2><p>Every match call and season forecast you submit is kept in one place.</p><Link className="save" href="/my-predictions">Open my picks</Link></div>}
-      {index === 2 && (completed.length ? <><div className="section-head"><h2>Completed</h2><span>{completed.length} matches played</span></div><div className="match-grid">{completed.map((match) => <MatchCard match={match} key={match.id} />)}</div></> : <div className="empty">No completed matches yet.</div>)}
+      {index === 2 && (completed.length ? <><div className="section-head"><h2>Completed</h2><span>Latest {completed.length} results</span></div><div className="match-grid">{completed.map((match) => <MatchCard match={match} key={match.id} />)}</div></> : <div className="empty">No completed matches yet.</div>)}
     </SlidePanel>
   </>;
 }
