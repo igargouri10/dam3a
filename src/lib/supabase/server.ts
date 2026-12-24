@@ -62,6 +62,12 @@ export async function callPublicRpc<T>(name:string,body:unknown):Promise<T>{
   const{url,anonKey}=getSupabaseConfig();const response=await fetch(`${url}/rest/v1/rpc/${name}`,{method:"POST",headers:{apikey:anonKey,Authorization:`Bearer ${anonKey}`,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.message??"Database request failed");return data as T;
 }
 
+/** Reads every row of a list function. The database API returns at most 1,000 rows per request. */
+export async function callPublicRpcAll<T>(name:string,order:string):Promise<T[]>{
+  const pageSize=1000,rows:T[]=[];
+  for(;;){const page=await callPublicRpc<T[]>(`${name}?order=${order}&limit=${pageSize}&offset=${rows.length}`,{});rows.push(...page);if(page.length<pageSize)return rows}
+}
+
 export async function callOptionalAuthRpc<T>(name:string,body:unknown):Promise<T>{
   const{url,anonKey}=getSupabaseConfig();const token=await getAccessToken();const response=await fetch(`${url}/rest/v1/rpc/${name}`,{method:"POST",headers:{apikey:anonKey,Authorization:`Bearer ${token??anonKey}`,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.message??"Database request failed");return data as T;
 }

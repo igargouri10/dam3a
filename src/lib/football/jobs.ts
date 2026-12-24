@@ -3,6 +3,7 @@ import { competitions } from "@/lib/competitions";
 import type { ProviderFixture } from "@/types";
 import { ApiFootballProvider } from "./api-football";
 import { finalizeProviderMatch } from "./finalize";
+import { runFreeSync, usesFreeProvider } from "./free-sync";
 import { adminRpc, persistCompetitionTeams, persistFixtures } from "./sync";
 
 type ProviderTarget={provider_id:string};
@@ -21,6 +22,7 @@ async function syncFixtureDetails(provider:ApiFootballProvider,match:ProviderFix
 function quotaAvailable(provider:ApiFootballProvider){const remaining=provider.getQuota().dailyRemaining;return remaining===null||remaining>quotaReserve}
 
 export async function runAnalyticsBackfill(targetLimit=30){
+  if(usesFreeProvider())return{requested:0,targets:0,backfilled:0,stoppedReason:"The free provider has no player statistics"};
   const provider=new ApiFootballProvider(),limit=Math.max(1,Math.min(targetLimit,50));
   const summary={requested:limit,targets:0,backfilled:0,stoppedReason:null as string|null,quota:provider.getQuota(),errors:[]as string[]};
   const targets=await adminRpc<ProviderTarget[]>("get_analytics_backfill_targets",{target_limit:limit});summary.targets=targets.length;
@@ -30,6 +32,7 @@ export async function runAnalyticsBackfill(targetLimit=30){
 }
 
 export async function runMatchSync(){
+  if(usesFreeProvider())return runFreeSync();
   const provider=new ApiFootballProvider();
   const summary={liveFetched:0,liveUpdated:0,detailsSynced:0,lineupsSynced:0,analyticsBackfilled:0,squadsSnapshotted:0,finalized:0,fantasyManagersScored:0,quota:provider.getQuota(),errors:[]as string[]};
   const fantasyContext=await adminRpc<FantasyCronContext>("get_fantasy_cron_context",{});
@@ -50,7 +53,8 @@ export async function runMatchSync(){
 }
 
 function isoDate(date:Date){return date.toISOString().slice(0,10)}
-export async function runCatalogSync(now=new Date()){
+export async function runCatalogSync(now=new Date(),dryRun=false){
+  if(usesFreeProvider())return runFreeSync({now,dryRun});
   const provider=new ApiFootballProvider(),from=new Date(now),to=new Date(now);from.setUTCDate(from.getUTCDate()-2);to.setUTCDate(to.getUTCDate()+60);
   const summary={from:isoDate(from),to:isoDate(to),competitions:0,fixturesSaved:0,teamsSaved:0,standingsSaved:0,quota:provider.getQuota(),errors:[]as string[]};
   const refreshTeams=now.getUTCDay()===0;
