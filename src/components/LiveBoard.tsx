@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Num } from "@/components/motion";
 import { TeamCrest } from "@/components/TeamCrest";
 import type { LiveSnapshot } from "@/lib/data/live";
 
@@ -30,7 +31,7 @@ export function LiveBoard({ initial, demo }: { initial: LiveSnapshot[]; demo: bo
       <div className="live-score-head"><span>{match.competition} · {match.round}</span><span className="live-clock">LIVE</span></div>
       <div className="live-score">
         <div><TeamCrest team={{ ...match.home, color: "#16342b" }} size={58} /><b>{match.home.name}</b><small>{match.home.shortName}</small></div>
-        <strong>{match.home.score ?? 0}<i>:</i>{match.away.score ?? 0}</strong>
+        <strong><Num value={match.home.score ?? 0} /><i>:</i><Num value={match.away.score ?? 0} /></strong>
         <div><TeamCrest team={{ ...match.away, color: "#283f6b" }} size={58} /><b>{match.away.name}</b><small>{match.away.shortName}</small></div>
       </div>
       <div className="live-columns">
@@ -43,5 +44,5 @@ export function LiveBoard({ initial, demo }: { initial: LiveSnapshot[]; demo: bo
 
 function Stat({ label, home, away }: { label: string; home: number | null; away: number | null }) {
   const total = (home ?? 0) + (away ?? 0) || 1;
-  return <div className="live-stat"><div><b>{home ?? "–"}</b><span>{label}</span><b>{away ?? "–"}</b></div><div className="stat-track"><i style={{ width: `${((home ?? 0) / total) * 100}%` }} /><i style={{ width: `${((away ?? 0) / total) * 100}%` }} /></div></div>;
+  return <div className="live-stat"><div><b>{home === null ? "–" : <Num value={home} />}</b><span>{label}</span><b>{away === null ? "–" : <Num value={away} />}</b></div><div className="stat-track"><i style={{ width: `${((home ?? 0) / total) * 100}%` }} /><i style={{ width: `${((away ?? 0) / total) * 100}%` }} /></div></div>;
 }
