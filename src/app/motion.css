@@ -1,0 +1,93 @@
+/* Interface motion. Loaded last. Everything here is a transition or a short one-off animation, so an action that is
+   reversed halfway turns round from where it is. The reduced-motion block at the end switches all movement off. */
+
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--glide:cubic-bezier(.2,.8,.2,1)}
+
+/* Button press. `scale` is its own property, so it adds to any transform or translate already in use. */
+button,.save,.sign-in-link,.avatar{transition:scale .28s var(--spring),background-color .2s,color .2s,border-color .2s}
+button:active:not(:disabled),button[data-pressed]:not(:disabled),a.save:active,a.save[data-pressed],.sign-in-link:active,.sign-in-link[data-pressed],.avatar:active,.avatar[data-pressed]{scale:.96;transition-duration:.12s}
+.fantasy-player:active:not(:disabled),.fantasy-player[data-pressed]:not(:disabled){scale:.98}
+
+/* Tab indicator. The marker takes over the background of the active tab once it has been placed. */
+.tabs,.time-presets,.start-modes,.fantasy-workspace-nav,.desktop-nav,.mobile-nav{isolation:isolate}
+.tabs,.time-presets,.start-modes,.fantasy-workspace-nav,.desktop-nav{position:relative}
+.tab-indicator{position:absolute;top:0;left:0;z-index:-1;opacity:0;pointer-events:none;border-radius:2px;background:var(--ink);transition:transform .28s var(--glide),width .28s var(--glide),height .28s var(--glide),opacity .15s}
+.tab-indicator[data-on]{opacity:1}
+:is(.tabs,.time-presets,.start-modes,.fantasy-workspace-nav,.mobile-nav):has(>.tab-indicator[data-on])>.active{background:transparent!important}
+.start-modes>.tab-indicator{background:var(--card);border-radius:2px 2px 0 0}
+.mobile-nav>.tab-indicator{background:var(--raise);border-radius:10px}
+.desktop-nav a{padding:6px 0;transition:color .2s}
+.desktop-nav a.active{color:var(--ink)}
+.desktop-nav>.tab-indicator{background:linear-gradient(var(--amber),var(--amber)) bottom/100% 2px no-repeat}
+.home-tabs .tab{cursor:pointer}
+
+/* Counting figures. The real number holds the width and is what screen readers get; the copy on top does the counting. */
+@property --n{syntax:"<integer>";inherits:false;initial-value:0}
+.num{position:relative;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num-final{opacity:0}
+.num-live{position:absolute;top:0;right:0}
+.num-css{--n:var(--to);counter-reset:n var(--n);transition:--n .35s ease-out}
+.num-css::before{content:counter(n)}
+@starting-style{.num-css{--n:0}}
+
+/* Expanding prediction cards. */
+.match-pick-card .match-pick-chevron{transition:transform .28s var(--glide)}
+.match-pick-card[data-expanded="false"] .match-pick-chevron{transform:none}
+
+/* Magnetic buttons and the light across the competition cards: mouse only. */
+.magnetic{display:grid}
+@media(hover:hover) and (pointer:fine){
+  .magnetic>button{translate:var(--lean-x,0) var(--lean-y,0);transition:translate .2s ease-out,scale .28s var(--spring),background-color .2s,color .2s}
+  .magnetic>button:disabled{translate:none}
+  .spotlight>.competition-card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--light-x,50%) var(--light-y,50%),rgba(255,255,255,.2),transparent 70%)}
+  .spotlight[data-lit]>.competition-card::after{opacity:1}
+}
+
+/* Plus turning into a tick. */
+.plus-check{overflow:visible;color:var(--green)}
+.plus-check path{transform-box:view-box;transform-origin:50% 50%;vector-effect:non-scaling-stroke;transition:transform .28s var(--glide)}
+.plus-check path+path{transform:rotate(90deg)}
+.plus-check[data-checked="true"] path{transform:translate(2.5px,-.5px) rotate(-45deg) scaleX(1.11)}
+.plus-check[data-checked="true"] path+path{transform:translate(-5.5px,2.5px) rotate(45deg) scaleX(.5)}
+
+/* Reset widens into its own confirmation. */
+.expanding-confirm{position:relative;overflow:hidden;border-radius:10px;transition:width .28s var(--glide)}
+.expanding-confirm>*{height:100%;transition:opacity .2s,scale .28s var(--spring)}
+.expanding-confirm>.secondary-action{white-space:nowrap}
+.expanding-confirm[data-open="true"]>.secondary-action{opacity:0}
+/* The width animation clips, so focus rings are drawn inside. */
+.expanding-confirm button:focus-visible{outline-offset:-3px!important}
+.expanding-choices{position:absolute;top:0;right:0;display:flex;gap:6px;opacity:0}
+.expanding-choices .secondary-action{white-space:nowrap}
+.expanding-confirm[data-open="true"]>.expanding-choices{opacity:1}
+.secondary-action.danger{border-color:var(--red);color:var(--red)}
+.fantasy-test-actions .save{min-height:42px}
+
+/* Slide between tabs without a sideways scrollbar. */
+.slide-clip{overflow-x:clip}
+
+/* Dragging a club in the final table. */
+.table-builder{position:relative}
+.table-builder li{touch-action:auto;transition:border-color .15s,box-shadow .15s;user-select:none;-webkit-user-select:none}
+.table-builder.can-drag li{cursor:grab}
+.table-builder.is-dragging li{cursor:grabbing}
+.table-builder.is-dragging li:not(.dragging-team){transition:translate .2s var(--glide)}
+.table-builder li.dragging-team{position:relative;opacity:1;transform:none;box-shadow:0 12px 28px var(--shadow)!important;border-color:var(--amber)!important}
+.table-builder .team-drag-handle:active{scale:none}
+
+/* Undo. */
+.undo-toast{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:12px;padding:9px 9px 9px 15px;background:#07080b;color:#fbfbfb;border:1px solid #4a4f5a;border-radius:4px;box-shadow:0 18px 50px var(--shadow);font-size:12px;transition:transform .28s var(--glide),opacity .2s}
+@starting-style{.undo-toast{transform:translateY(16px);opacity:0}}
+.undo-toast button{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;border-radius:2px;background:#fbfbfb;color:#000;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;cursor:pointer}
+.undo-toast .undo-dismiss{padding:0 9px;background:transparent;color:#b4b8c0}
+@media(max-width:800px){.undo-toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(prefers-reduced-motion:reduce){
+  button,.save,.sign-in-link,.avatar,.magnetic>button,.tab-indicator,.num-css,.match-pick-card .match-pick-chevron,.plus-check path,.expanding-confirm,.expanding-confirm>*,.table-builder li,.table-builder.is-dragging li:not(.dragging-team),.undo-toast{transition:none!important}
+  button:active,button[data-pressed],a[data-pressed],a:active{scale:none!important}
+  .magnetic>button{translate:none!important}
+  .spotlight>.competition-card::after{display:none}
+  .competition-card,.competition-card:hover{transition:none;transform:none}
+}
