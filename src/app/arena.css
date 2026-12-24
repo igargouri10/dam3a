@@ -57,8 +57,8 @@ main header{background:transparent!important;backdrop-filter:none;position:stati
 /* Buttons and chips: square corners, solid primary, outline secondary. */
 .tab,.time-presets button,.stage-strip a,.stage-strip button,.profile-links a,.prediction-library-tabs a,.fantasy-workspace-nav>button{border-radius:2px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--ink)!important;text-transform:uppercase;letter-spacing:.08em;font-size:11px!important}
 .tab.active,.time-presets button.active,.stage-strip a.active,.stage-strip a:hover,.stage-strip button.active,.fantasy-workspace-nav>button.active{background:var(--ink)!important;color:var(--on-ink)!important;border-color:var(--ink)!important}
-.save,.club-search label>button,.analytics-apply>button,.auth-card button[type=submit],.auth-submit{background:var(--ink)!important;color:var(--on-ink)!important;border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
-.savebar .save,.profile-actions .save,.analytics-apply>button,.club-search label>button{background:#fbfbfb!important;color:#000!important}
+.save,.club-search label>button,.analytics-apply button,.auth-card button[type=submit],.auth-submit{background:var(--ink)!important;color:var(--on-ink)!important;border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.savebar .save,.profile-actions .save,.analytics-apply button,.club-search label>button{background:#fbfbfb!important;color:#000!important}
 .choice{background:var(--raise)!important;border-color:var(--line);border-radius:2px;color:var(--ink)}
 .choice.selected{background:var(--ink)!important;color:var(--on-ink)!important;border-color:var(--ink)}
 .score-inputs input,.select,.profile-form input,.profile-form select,.season-question input,.season-question select,.date-range input,.auth-card input,.filter-search>label,.fantasy-test input,.fantasy-test select{background:var(--raise)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:2px!important}
